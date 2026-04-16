@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cluster-config
+  namespace: argocd
+data:
+  cluster.name: data-eng-eks-prod
+  cluster.version: "1.29"
+  aws.account: "529104738261"
+  aws.region: us-east-1
+  team: data-engineering
+  environment: prod

@@ -1,0 +1,20 @@
+replicaCount: 2
+image:
+  tag: staging-latest
+resources:
+  requests:
+    cpu: 256m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+ingress:
+  hosts:
+    - host: events-api.staging.internal
+      paths:
+        - path: /
+          pathType: Prefix

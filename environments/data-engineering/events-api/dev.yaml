@@ -1,0 +1,18 @@
+replicaCount: 1
+image:
+  tag: dev-latest
+resources:
+  requests:
+    cpu: 128m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+autoscaling:
+  enabled: false
+ingress:
+  hosts:
+    - host: events-api.dev.internal
+      paths:
+        - path: /
+          pathType: Prefix

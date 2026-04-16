@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: payments
+  namespace: argocd
+spec:
+  description: Payments team services
+  sourceRepos:
+    - "https://github.com/Obulreddy58/keystone-gitops.git"
+  destinations:
+    - namespace: "payments-*"
+      server: "https://kubernetes.default.svc"
+    - namespace: "payments"
+      server: "https://kubernetes.default.svc"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  roles:
+    - name: admin
+      policies:
+        - p, proj:payments:admin, applications, *, payments/*, allow
+      groups:
+        - payments

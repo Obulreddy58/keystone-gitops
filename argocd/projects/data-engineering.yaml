@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: data-engineering
+  namespace: argocd
+spec:
+  description: Data Engineering team services
+  sourceRepos:
+    - "https://github.com/Obulreddy58/keystone-gitops.git"
+  destinations:
+    - namespace: "data-engineering-*"
+      server: "https://kubernetes.default.svc"
+    - namespace: "data-engineering"
+      server: "https://kubernetes.default.svc"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  roles:
+    - name: admin
+      description: Data Engineering team admin role
+      policies:
+        - p, proj:data-engineering:admin, applications, *, data-engineering/*, allow
+      groups:
+        - data-eng

@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ml-platform
+  namespace: argocd
+spec:
+  description: ML Platform team services
+  sourceRepos:
+    - "https://github.com/Obulreddy58/keystone-gitops.git"
+  destinations:
+    - namespace: "ml-platform-*"
+      server: "https://kubernetes.default.svc"
+    - namespace: "ml-platform"
+      server: "https://kubernetes.default.svc"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  roles:
+    - name: admin
+      policies:
+        - p, proj:ml-platform:admin, applications, *, ml-platform/*, allow
+      groups:
+        - ml-platform

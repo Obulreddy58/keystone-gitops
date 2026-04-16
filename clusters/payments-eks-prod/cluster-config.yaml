@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cluster-config
+  namespace: argocd
+data:
+  cluster.name: payments-eks-prod
+  cluster.version: "1.31"
+  aws.account: "381492057329"
+  aws.region: us-east-1
+  team: payments
+  environment: prod

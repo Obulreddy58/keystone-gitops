@@ -1,0 +1,56 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: events-api
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - list:
+        elements:
+          - env: dev
+            namespace: data-engineering-dev
+            replicas: "1"
+            cpu: "256m"
+            memory: "512Mi"
+          - env: staging
+            namespace: data-engineering-staging
+            replicas: "2"
+            cpu: "500m"
+            memory: "1Gi"
+          - env: prod
+            namespace: data-engineering-prod
+            replicas: "3"
+            cpu: "1000m"
+            memory: "2Gi"
+  template:
+    metadata:
+      name: "events-api-{{ .env }}"
+      labels:
+        team: data-engineering
+        service: events-api
+    spec:
+      project: data-engineering
+      source:
+        repoURL: "https://github.com/Obulreddy58/keystone-gitops.git"
+        targetRevision: main
+        path: "charts/data-engineering/events-api"
+        helm:
+          valueFiles:
+            - "../../../environments/data-engineering/events-api/{{ .env }}.yaml"
+      destination:
+        server: "https://kubernetes.default.svc"
+        namespace: "{{ .namespace }}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ApplyOutOfSyncOnly=true
+        retry:
+          limit: 3
+          backoff:
+            duration: 30s
+            maxDuration: 3m0s
+            factor: 2

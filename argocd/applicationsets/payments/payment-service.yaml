@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: payment-service
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - list:
+        elements:
+          - env: dev
+            namespace: payments-dev
+            replicas: "1"
+          - env: staging
+            namespace: payments-staging
+            replicas: "2"
+          - env: prod
+            namespace: payments-prod
+            replicas: "4"
+  template:
+    metadata:
+      name: "payment-service-{{ .env }}"
+      labels:
+        team: payments
+        service: payment-service
+    spec:
+      project: payments
+      source:
+        repoURL: "https://github.com/Obulreddy58/keystone-gitops.git"
+        targetRevision: main
+        path: "charts/payments/payment-service"
+        helm:
+          valueFiles:
+            - "../../../environments/payments/payment-service/{{ .env }}.yaml"
+      destination:
+        server: "https://kubernetes.default.svc"
+        namespace: "{{ .namespace }}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

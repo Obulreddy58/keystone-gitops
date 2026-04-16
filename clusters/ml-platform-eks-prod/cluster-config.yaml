@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cluster-config
+  namespace: argocd
+data:
+  cluster.name: ml-platform-eks-prod
+  cluster.version: "1.30"
+  aws.account: "647382910583"
+  aws.region: us-east-1
+  team: ml-platform
+  environment: prod
